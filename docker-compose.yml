@@ -1,0 +1,114 @@
+# Development stack: PostgreSQL 16, Redis 7, ClamAV, API and ARQ worker.
+# The API serves the frontend from ../frontend, so no separate nginx is needed here.
+# Usage: cp .env.example .env && docker compose up --build
+name: sewa-tracker-dev
+
+x-backend-env: &backend-env
+  APP_ENV: development
+  DEBUG: "true"
+  DATABASE_URL: postgresql+psycopg://sewa:sewa@db:5432/sewa
+  REDIS_URL: redis://redis:6379/0
+  CLAMAV_HOST: clamav
+  CLAMAV_PORT: "3310"
+  COOKIE_SECURE: "false"
+  REQUIRE_2FA_FOR_STAFF: "false"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sewa
+      POSTGRES_USER: sewa
+      POSTGRES_PASSWORD: sewa
+      TZ: Asia/Kathmandu
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sewa -d sewa"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  clamav:
+    image: clamav/clamav:1.4
+    environment:
+      CLAMAV_NO_MILTERD: "true"
+    ports:
+      - "127.0.0.1:3310:3310"
+    volumes:
+      - clamavdb:/var/lib/clamav
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 3310 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: "1"
+      RUN_SEED: "${RUN_SEED:-1}"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--proxy-headers", "--forwarded-allow-ips=*"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/backend/app:ro
+      - ./frontend:/app/frontend:ro
+      - storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      clamav:
+        condition: service_started
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: "0"
+    command: ["arq", "app.workers.tasks.WorkerSettings"]
+    volumes:
+      - ./backend/app:/app/backend/app:ro
+      - storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  clamavdb:
+  storage:

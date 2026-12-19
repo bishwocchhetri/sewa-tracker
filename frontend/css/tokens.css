@@ -1,0 +1,116 @@
+/* Design tokens: colours, type, spacing, elevation. Light and dark themes. */
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("/assets/fonts/noto-sans-devanagari-variable.woff2") format("woff2-variations"),
+       url("/assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter-latin-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+
+  /* Brand: crimson + Nepal blue, municipality colour overrides --primary at runtime. */
+  --primary: #1d4ed8;
+  --primary-600: #1a45c0;
+  --primary-700: #163a9f;
+  --primary-50: #eef4ff;
+  --primary-100: #dbe6ff;
+  --accent: #dc143c;
+  --accent-600: #b91034;
+  --accent-50: #fff1f3;
+  --on-primary: #ffffff;
+
+  --bg: #f5f7fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --surface-3: #e8edf5;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --border: #d9e1ee;
+  --border-strong: #b8c4d8;
+  --overlay: rgba(15, 23, 42, 0.55);
+
+  --success-fg: #166534; --success-bg: #dcfce7; --success-border: #86efac;
+  --warning-fg: #92400e; --warning-bg: #fef3c7; --warning-border: #fcd34d;
+  --danger-fg: #991b1b;  --danger-bg: #fee2e2;  --danger-border: #fca5a5;
+  --info-fg: #1e40af;    --info-bg: #dbeafe;    --info-border: #93c5fd;
+  --neutral-fg: #334155; --neutral-bg: #e2e8f0; --neutral-border: #cbd5e1;
+  --purple-fg: #5b21b6;  --purple-bg: #ede9fe;  --purple-border: #c4b5fd;
+  --teal-fg: #115e59;    --teal-bg: #ccfbf1;    --teal-border: #5eead4;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --radius-sm: 0.375rem; --radius: 0.625rem; --radius-lg: 0.875rem; --radius-xl: 1.25rem; --radius-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --text-xs: 0.78rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.3rem; --text-2xl: 1.6rem; --text-3xl: 2rem; --text-4xl: 2.5rem;
+  --leading: 1.55; --leading-ne: 1.8;
+
+  --header-h: 64px; --sidebar-w: 264px; --bottom-nav-h: 64px;
+  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.35);
+  --transition: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #7aa2ff;
+  --primary-600: #6690f5;
+  --primary-700: #93b4ff;
+  --primary-50: #17233f;
+  --primary-100: #1e2f55;
+  --accent: #ff6b87;
+  --accent-600: #ff8aa0;
+  --accent-50: #3a1a24;
+  --on-primary: #081226;
+
+  --bg: #0b1120;
+  --bg-elevated: #111a2e;
+  --surface: #121c31;
+  --surface-2: #18243d;
+  --surface-3: #21304d;
+  --text: #e7edf8;
+  --text-muted: #b3c0d6;
+  --text-subtle: #93a3bd;
+  --border: #2a3a57;
+  --border-strong: #3b4f73;
+  --overlay: rgba(2, 6, 23, 0.72);
+
+  --success-fg: #86efac; --success-bg: #123326; --success-border: #256b46;
+  --warning-fg: #fcd34d; --warning-bg: #3a2c0c; --warning-border: #7a5b16;
+  --danger-fg: #fca5a5;  --danger-bg: #3b1719;  --danger-border: #7f2c31;
+  --info-fg: #93c5fd;    --info-bg: #14294a;    --info-border: #2d5591;
+  --neutral-fg: #cbd5e1; --neutral-bg: #1e2b43; --neutral-border: #3a4a68;
+  --purple-fg: #c4b5fd;  --purple-bg: #261c46;  --purple-border: #513f8c;
+  --teal-fg: #5eead4;    --teal-bg: #0e3532;    --teal-border: #216660;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 3px rgba(147, 180, 255, 0.5);
+}
+
+/* Status colour tokens used by .badge[data-status] */
+[data-status="DRAFT"] { --st-fg: var(--neutral-fg); --st-bg: var(--neutral-bg); --st-bd: var(--neutral-border); }
+[data-status="SUBMITTED"], [data-status="PAYMENT_PENDING"] { --st-fg: var(--info-fg); --st-bg: var(--info-bg); --st-bd: var(--info-border); }
+[data-status="UNDER_REVIEW"], [data-status="PAID"] { --st-fg: var(--purple-fg); --st-bg: var(--purple-bg); --st-bd: var(--purple-border); }
+[data-status="NEEDS_CORRECTION"], [data-status="PAYMENT_FAILED"] { --st-fg: var(--warning-fg); --st-bg: var(--warning-bg); --st-bd: var(--warning-border); }
+[data-status="FORWARDED_TO_OFFICER"], [data-status="INITIATED"] { --st-fg: var(--teal-fg); --st-bg: var(--teal-bg); --st-bd: var(--teal-border); }
+[data-status="APPROVED"], [data-status="READY_FOR_COLLECTION"], [data-status="COMPLETED"] { --st-fg: var(--success-fg); --st-bg: var(--success-bg); --st-bd: var(--success-border); }
+[data-status="REJECTED"], [data-status="CANCELLED"], [data-status="REVOKED"] { --st-fg: var(--danger-fg); --st-bg: var(--danger-bg); --st-bd: var(--danger-border); }

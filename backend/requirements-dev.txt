@@ -1,0 +1,9 @@
+-r requirements.txt
+pytest==8.3.4
+pytest-cov==6.0.0
+playwright==1.49.1
+locust==2.32.4
+ruff==0.8.4
+mypy==1.13.0
+bandit==1.8.0
+pip-audit==2.7.3

@@ -1,0 +1,25 @@
+{
+  "name": "सेवा ट्रयाकर — Sewa Tracker",
+  "short_name": "Sewa Tracker",
+  "description": "नगरपालिका सेवा आवेदन, भुक्तानी र प्रमाणपत्र ट्र्याकिङ / Municipal service application, payment and certificate tracking.",
+  "lang": "ne",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1d4ed8",
+  "categories": ["government", "productivity", "utilities"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "ट्र्याक गर्नुहोस् / Track", "short_name": "Track", "url": "/track", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "सेवाहरू / Services", "short_name": "Services", "url": "/services", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "प्रमाणपत्र जाँच / Verify", "short_name": "Verify", "url": "/verify", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

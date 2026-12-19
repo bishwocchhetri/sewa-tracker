@@ -1,0 +1,49 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.prod.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+build/
+dist/
+
+# Node (not used for the app, kept for tooling)
+node_modules/
+
+# Runtime data and generated artifacts
+storage/*.db
+storage/*.db-*
+storage/uploads/
+storage/certificates/
+storage/branding/
+storage/backups/
+storage/test-*/
+*.log
+*.zip
+
+# Playwright
+test-results/
+playwright-report/
+e2e/.auth/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
