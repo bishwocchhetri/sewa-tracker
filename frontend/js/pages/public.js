@@ -69,6 +69,7 @@ export async function renderLanding(container, ctx) {
   try {
     services = (await api(`/public/services${m ? `?municipality_id=${m.id}` : ''}`, { auth: false })).items || [];
   } catch { services = []; }
+  const wardCount = m && Array.isArray(m.wards) ? m.wards.length : 0;
   const hero = `<section class="hero">
     <div class="hero-grid">
       <div>
@@ -82,6 +83,11 @@ export async function renderLanding(container, ctx) {
         <div class="hero-actions">
           <a class="btn btn-accent btn-lg" href="#services">${icon('layers')}${esc(t('landing.apply_cta'))}</a>
           <a class="btn btn-secondary btn-lg" href="/track" data-link>${icon('search')}${esc(t('landing.track_cta'))}</a>
+        </div>
+        <div class="hero-stats">
+          ${wardCount ? `<div><strong>${formatDigits(wardCount)}</strong><span>${esc(t('landing.stats_wards'))}</span></div>` : ''}
+          ${services.length ? `<div><strong>${formatDigits(services.length)}</strong><span>${esc(t('landing.stats_services'))}</span></div>` : ''}
+          <div><strong>24/7</strong><span>${esc(t('landing.stats_online'))}</span></div>
         </div>
       </div>
       <div class="hero-panel">
@@ -100,7 +106,7 @@ export async function renderLanding(container, ctx) {
   </section>`;
 
   const servicesGrid = services.length
-    ? `<div class="grid grid-3">${services.slice(0, 6).map(serviceCard).join('')}</div>`
+    ? `<div class="grid grid-3">${services.slice(0, 8).map(serviceCard).join('')}</div>`
     : emptyState({ iconName: 'layers', title: t('landing.no_services') });
 
   const steps = [
@@ -112,8 +118,15 @@ export async function renderLanding(container, ctx) {
     ['phone', 'trust3_title', 'trust3_text'], ['checkCircle', 'trust4_title', 'trust4_text'],
   ].map(([ic, title, text]) => `<div class="trust-item">${icon(ic)}<div><strong>${esc(t(`landing.${title}`))}</strong><span>${esc(t(`landing.${text}`))}</span></div></div>`).join('');
 
+  const quick = [
+    ['/track', 'search', 'quick_track_title', 'quick_track_text'],
+    ['/verify', 'checkCircle', 'quick_verify_title', 'quick_verify_text'],
+    ['/help', 'info', 'quick_help_title', 'quick_help_text'],
+  ].map(([href, ic, title, text]) => `<a class="quick-card" href="${href}" data-link>${icon(ic)}<div><strong>${esc(t(`landing.${title}`))}</strong><span>${esc(t(`landing.${text}`))}</span></div>${icon('arrowRight')}</a>`).join('');
+
   container.innerHTML = `<div class="stack">
     ${hero}
+    <section class="section"><div class="quick-grid">${quick}</div></section>
     <section class="section" id="services">
       <div class="section-head"><div><h2>${esc(t('landing.services_title'))}</h2><p>${esc(t('landing.services_sub'))}</p></div>
         <div class="row">${municipalitySelect(ctx, 'landing-muni')}<a class="btn btn-secondary btn-sm" href="/services" data-link>${esc(t('landing.all_services'))} ${icon('arrowRight')}</a></div></div>
@@ -150,13 +163,19 @@ export async function renderServices(container, ctx) {
     search: ctx.query.get('search') || '',
     category: ctx.query.get('category') || '',
   };
+  let categories = [];
+  try {
+    const all = await api(`/public/services${ctx.municipality ? `?municipality_id=${ctx.municipality.id}` : ''}`, { auth: false });
+    categories = [...new Set((all.items || []).map((s) => s.category).filter(Boolean))];
+  } catch { categories = CATEGORIES.slice(); }
+  if (state.category && !categories.includes(state.category)) categories.push(state.category);
   container.innerHTML = `<div class="page-head"><div><h1>${esc(t('services.title'))}</h1><p>${esc(t('services.sub'))}</p></div>${municipalitySelect(ctx, 'services-muni')}</div>
     <div class="card card-pad stack">
       <div class="row">
         <div class="input-affix grow" style="min-width:220px">${icon('search')}<input class="input" type="search" id="svc-search" placeholder="${esc(t('services.search_placeholder'))}" value="${esc(state.search)}" aria-label="${esc(t('common.search'))}"></div>
         <div class="chips" role="group" aria-label="${esc(t('common.filter'))}">
           <button type="button" class="chip" data-cat="" aria-pressed="${state.category === ''}">${esc(t('services.category_all'))}</button>
-          ${CATEGORIES.map((cat) => `<button type="button" class="chip" data-cat="${cat}" aria-pressed="${state.category === cat}">${esc(categoryLabel(cat))}</button>`).join('')}
+          ${categories.map((cat) => `<button type="button" class="chip" data-cat="${esc(cat)}" aria-pressed="${state.category === cat}">${esc(categoryLabel(cat))}</button>`).join('')}
         </div>
       </div>
     </div>

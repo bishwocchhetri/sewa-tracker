@@ -205,6 +205,36 @@ def _service_definitions() -> list[dict[str, Any]]:
                 {"key": "family_members_moving", "type": "number", "label_en": "Family members moving", "label_ne": "सर्ने परिवारका सदस्य संख्या", "required": True, "validation": {"min": 1, "max": 50}, "help_en": "", "help_ne": ""},
             ],
         },
+        {
+            "code": "building_permit",
+            "name_en": "Building Permit (Naksa Pass)",
+            "name_ne": "भवन निर्माण अनुमति (नक्सा पास)",
+            "description_en": "Apply for approval to construct or renovate a house, shop or other building.",
+            "description_ne": "घर, पसल वा अन्य भवन निर्माण वा पुनर्निर्माणको स्वीकृतिका लागि आवेदन दिनुहोस्।",
+            "category": "construction",
+            "fee_amount": 1000,
+            "requires_payment": True,
+            "sla_days": 15,
+            "required_documents": [
+                _doc("citizenship_copy", "Citizenship copy", "नागरिकताको प्रतिलिपि"),
+                _doc("land_ownership", "Land ownership certificate (lalpurja)", "जग्गा धनी प्रमाणपुर्जा (लालपुर्जा)"),
+                _doc("building_blueprint", "Building blueprint / design", "भवनको नक्सा / डिजाइन"),
+                _doc("neighbour_consent", "Neighbour consent letter", "छिमेकीको सहमति पत्र"),
+                _doc("tax_clearance", "Land tax clearance", "मालपोत / जग्गा कर चुक्ता प्रमाण", required=False),
+                _doc("engineer_design", "Engineer's structural design (multi-storey)", "इन्जिनियरको संरचनात्मक डिजाइन (बहुतल्ला)", required=False),
+            ],
+            "fields": _base_fields()
+            + [
+                _text("land_plot_number", "Plot number (kitta no.)", "जग्गा कित्ता नम्बर"),
+                {"key": "land_area_sqm", "type": "number", "label_en": "Land area (sq. m.)", "label_ne": "जग्गाको क्षेत्रफल (वर्ग मि.)", "required": True, "validation": {"min": 1, "max": 1000000}, "help_en": "", "help_ne": ""},
+                {"key": "building_type", "type": "select", "label_en": "Building type", "label_ne": "भवनको प्रकार", "required": True, "options": [{"value": "residential", "label_en": "Residential", "label_ne": "आवासीय"}, {"value": "commercial", "label_en": "Commercial", "label_ne": "व्यावसायिक"}, {"value": "mixed", "label_en": "Mixed use", "label_ne": "मिश्रित"}, {"value": "industrial", "label_en": "Industrial", "label_ne": "औद्योगिक"}], "help_en": "", "help_ne": ""},
+                {"key": "number_of_floors", "type": "number", "label_en": "Number of floors", "label_ne": "तल्ला संख्या", "required": True, "validation": {"min": 1, "max": 20}, "help_en": "", "help_ne": ""},
+                {"key": "construction_area_sqft", "type": "number", "label_en": "Construction area (sq. ft.)", "label_ne": "निर्माण क्षेत्रफल (वर्ग फिट)", "required": True, "validation": {"min": 1, "max": 1000000}, "help_en": "", "help_ne": ""},
+                {"key": "estimated_cost_npr", "type": "number", "label_en": "Estimated construction cost (Rs.)", "label_ne": "अनुमानित निर्माण लागत (रु.)", "required": True, "validation": {"min": 0, "max": 10000000000}, "help_en": "", "help_ne": ""},
+                _text("engineer_name", "Design engineer / contractor", "डिजाइन इन्जिनियर / ठेकेदार", required=False),
+                {"key": "construction_start_bs", "type": "date_bs", "label_en": "Planned start date (BS)", "label_ne": "निर्माण सुरु गर्ने मिति (वि.सं.)", "required": False, "help_en": "", "help_ne": ""},
+            ],
+        },
     ]
 
 

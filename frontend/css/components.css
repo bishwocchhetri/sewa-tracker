@@ -176,6 +176,18 @@
 .hero-panel .hint { font-size: var(--text-xs); color: rgba(255, 255, 255, 0.82); margin-top: 0.4rem; }
 .hero-panel .hint svg { width: 15px; height: 15px; vertical-align: -2px; }
 .hero-panel p + p { margin-top: var(--space-4); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-5); }
+.hero-stats div { display: flex; flex-direction: column; }
+.hero-stats strong { font-size: 1.4rem; line-height: 1.1; color: #fff; }
+.hero-stats span { font-size: var(--text-xs); color: rgba(255, 255, 255, 0.8); font-weight: 600; }
+.quick-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.quick-card { display: flex; align-items: center; gap: 0.8rem; padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); text-decoration: none; color: var(--text); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.quick-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary); color: var(--text); }
+.quick-card > svg:first-child { width: 26px; height: 26px; color: var(--primary-600); flex: none; }
+.quick-card > svg:last-child { width: 18px; height: 18px; color: var(--text-subtle); margin-left: auto; flex: none; }
+.quick-card div { min-width: 0; }
+.quick-card strong { display: block; font-size: var(--text-sm); }
+.quick-card span { color: var(--text-muted); font-size: var(--text-xs); }
 .section { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-3); margin-bottom: var(--space-4); }
 .section-head h2 { position: relative; padding-left: 0.8rem; }

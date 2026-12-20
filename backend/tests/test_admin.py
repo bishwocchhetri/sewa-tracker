@@ -52,7 +52,7 @@ def _new_service_payload(code: str = "test_service") -> dict:
 def test_admin_service_crud_activation_and_validation(client, seeded) -> None:
     """Admins can create, version, deactivate and reactivate services; bad input is rejected."""
     admin = _client(ADMIN)
-    assert admin.get("/api/v1/admin/services").json()["total"] == 6
+    assert admin.get("/api/v1/admin/services").json()["total"] == 7
     created = admin.post("/api/v1/admin/services", json=_new_service_payload())
     assert created.status_code == 201, created.text
     data = created.json()
@@ -91,7 +91,7 @@ def test_admin_certificate_templates_preview_crud(client, seeded) -> None:
     """Templates can be edited, previewed with sample data, and deleted only when unused."""
     admin = _client(ADMIN)
     listed = admin.get("/api/v1/admin/certificate-templates").json()
-    assert listed["total"] == 6
+    assert listed["total"] == 7
     template = listed["items"][0]
     preview = admin.post("/api/v1/admin/certificate-templates/preview", json={
         "html_template": template["html_template"], "service_id": 2, "ward_id": 1,
@@ -386,13 +386,13 @@ def test_public_catalog_filters_service_detail_and_headers(client, seeded) -> No
     methods = public.get("/api/v1/public/payment-methods").json()["items"]
     assert "fake" in methods and "manual" in methods and "esewa" in methods and "khalti" in methods
     services = public.get(f"/api/v1/public/services?municipality_id={seeded['municipality_id']}").json()
-    assert services["total"] == 6 and all(s["is_verified"] is False for s in services["items"])
+    assert services["total"] == 7 and all(s["is_verified"] is False for s in services["items"])
     search = public.get(f"/api/v1/public/services?municipality_id={seeded['municipality_id']}&search=tax").json()
     assert search["total"] == 1 and search["items"][0]["code"] == "tax_clearance"
     cat = public.get(f"/api/v1/public/services?municipality_id={seeded['municipality_id']}&category=civil").json()
     assert cat["total"] == 4
     ward = public.get(f"/api/v1/public/services?municipality_id={seeded['municipality_id']}&ward_id=1").json()
-    assert ward["total"] == 6
+    assert ward["total"] == 7
     assert public.get(f"/api/v1/public/services?municipality_id={seeded['municipality_id']}&ward_id=999").json()["total"] == 0
     detail = public.get("/api/v1/public/services/2")
     assert detail.status_code == 200 and detail.json()["form_schema"]["fields"]
