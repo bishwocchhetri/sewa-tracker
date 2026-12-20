@@ -1,5 +1,6 @@
 /* Sewa Tracker service worker: offline shell, static cache, public API cache fallback. */
-const VERSION = "sewa-v1";
+// Bump VERSION on every frontend release so installed PWAs drop their old cache.
+const VERSION = "sewa-v2";
 const STATIC_CACHE = `${VERSION}-static`;
 const PUBLIC_API_CACHE = `${VERSION}-public-api`;
 const PRECACHE = [

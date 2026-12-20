@@ -266,6 +266,9 @@ proxies `/api/`, and enforces edge rate limits; the API also enforces its own li
 > as in §3.1) for development and deploy the Docker stack on a Linux server (or this
 > PC after enabling WSL2). Native Windows also needs the GTK3 runtime for WeasyPrint
 > certificate PDFs; without it, PDF generation returns 503 while everything else works.
+>
+> **Frontend releases:** bump `VERSION` in `frontend/sw.js` whenever frontend files
+> change, otherwise installed PWAs keep serving their cached assets.
 
 ---
 
@@ -429,6 +432,50 @@ Bugs found and fixed during browser verification:
   exports `sewa_http_requests_total`, `sewa_http_request_duration_seconds_sum/count`,
   `sewa_http_requests_in_progress`, `sewa_app_info`. A starter dashboard is in
   [docs/grafana-dashboard.json](docs/grafana-dashboard.json).
+
+### Capacity and scaling (for ~10,000 simultaneous signed-in users)
+
+"10,000 logged in at once" is mostly 10,000 idle sessions: access tokens are
+stateless JWTs, so a signed-in user costs the server almost nothing until they make
+a request. Refresh tokens touch the database only on rotation (every 15 minutes per
+active user). The real capacity question is requests per second.
+
+Measured baseline on the dev machine (one API process, SQLite, load generator on
+the same machine) with `scripts/loadtest.py`:
+
+| Concurrent users | Throughput | Median | p95 | Errors |
+| --- | --- | --- | --- | --- |
+| 30 | ~16 req/s | 8 ms | 57 ms | 0 |
+| 200 | ~100 req/s | 12 ms | 190 ms | 0 |
+| 500 | collapse | 30 s timeouts | 30 s+ | 29 × HTTP 500 |
+
+At 10k concurrent sessions a typical municipal activity level is roughly
+100–1,000 req/s. The production stack is configured for that:
+
+- **nginx**: edge TLS, static files, `worker_connections 16384` for 10k+ open connections.
+- **API**: 4 uvicorn workers per container (`WEB_CONCURRENCY`, default 4) and horizontally
+  scalable by adding `api` replicas behind the nginx upstream.
+- **PostgreSQL 16**: `max_connections=200`, `shared_buffers=256MB`. Keep the API connection
+  budget (`WEB_CONCURRENCY × (DB_POOL_SIZE + DB_MAX_OVERFLOW)`) plus the ARQ worker below
+  `max_connections`, or add PgBouncer when multiplying workers.
+- **Redis 7 is mandatory in production**: shared rate limits, catalog cache (5 min TTL)
+  and the ARQ queue across workers.
+- **Background worker**: ARQ process handles reminders, e-mail, scanning and backups.
+- **Storage**: uploads and certificates on a local volume (SSD), scanned by ClamAV.
+
+Suggested hardware for 10k concurrent sessions at municipal traffic (≤ 500 req/s):
+
+| Role | Minimum | Comfortable |
+| --- | --- | --- |
+| API (per 4 workers) | 4 vCPU / 8 GB | 8 vCPU / 16 GB |
+| Database + Redis | 4 vCPU / 8 GB SSD | 8 vCPU / 16 GB SSD |
+| Single-host compose | 8 vCPU / 16 GB SSD | 16 vCPU / 32 GB SSD |
+
+Before go-live, re-run the load test from a **separate** machine against staging with a
+realistic read/write mix and confirm p95 < 300 ms, error rate < 0.1%, database CPU below
+70% and stable connection counts. For context, 10k simultaneous users would be ~15% of
+Shivraj Municipality's entire population online at the same moment; normal peaks will be
+far lower, so this sizing leaves large headroom.
 
 ---
 

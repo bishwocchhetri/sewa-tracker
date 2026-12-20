@@ -56,6 +56,8 @@ class Settings(BaseSettings):
     certificate_dir: Path = BASE_DIR / "storage" / "certificates"
     branding_dir: Path = BASE_DIR / "storage" / "branding"
     frontend_dir: Path = BASE_DIR / "frontend"
+    # Windows only: GTK3 bin directory for WeasyPrint PDF rendering (ignored elsewhere).
+    gtk_bin_dir: str = ""
     max_upload_bytes: int = 5 * 1024 * 1024
     max_files_per_request: int = 10
 

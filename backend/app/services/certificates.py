@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import io
 import logging
+import os
 import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -241,8 +242,25 @@ def build_context(
     }
 
 
+def _register_gtk_dlls() -> None:
+    """On Windows, make the GTK runtime visible to ctypes/cffi before importing WeasyPrint.
+
+    Since Python 3.8, PATH is not searched for DLL dependencies of ctypes-loaded
+    libraries, so the GTK bin directory must be registered explicitly.
+    """
+    if os.name != "nt" or not settings.gtk_bin_dir:
+        return
+    path = Path(settings.gtk_bin_dir)
+    if path.is_dir() and hasattr(os, "add_dll_directory"):
+        try:
+            os.add_dll_directory(str(path))
+        except OSError:  # pragma: no cover - defensive
+            pass
+
+
 def render_pdf(html: str) -> bytes:
     """Render HTML to PDF with WeasyPrint. Raises 503 if native libs are missing."""
+    _register_gtk_dlls()
     try:
         from weasyprint import HTML
     except Exception as exc:  # pragma: no cover - depends on host libraries
