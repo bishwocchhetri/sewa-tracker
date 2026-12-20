@@ -147,24 +147,39 @@ def notify_status_change(db: Session, request: Request, status: str, remarks: st
 
 
 def dispatch_email_for_notification(notification_id: int) -> None:
-    """Deliver a stored notification by email when the user has an address."""
+    """Deliver a stored notification by e-mail and SMS when the user has contacts."""
     from app.core.db import SessionLocal
+    from app.core.encryption import decrypt_value
     from app.models import Request
+    from app.services.sms import send_sms
 
     with SessionLocal() as db:
         notification = db.get(Notification, notification_id)
         if notification is None:
             return
         user = db.get(User, notification.user_id)
-        if user is None or not user.email:
+        if user is None:
             return
         req = db.get(Request, notification.request_id) if notification.request_id else None
         lang = user.preferred_language or "ne"
         body = notification.message_ne if lang == "ne" else notification.message_en
-        subject = "सेवा ट्रयाकर अद्यावधिक" if lang == "ne" else "Sewa Tracker update"
-        if req is not None:
-            body += f"\n\n{req.tracking_code}\n{settings.frontend_url.rstrip('/')}/requests/{req.id}"
-        if send_email(user.email, subject, body):
+        delivered = False
+        if user.email:
+            subject = "सेवा ट्रयाकर अद्यावधिक" if lang == "ne" else "Sewa Tracker update"
+            mail_body = body
+            if req is not None:
+                mail_body += f"\n\n{req.tracking_code}\n{settings.frontend_url.rstrip('/')}/requests/{req.id}"
+            if send_email(user.email, subject, mail_body):
+                delivered = True
+        if settings.sms_notifications and user.phone:
+            phone = decrypt_value(user.phone)
+            if phone:
+                sms_body = f"Sewa Tracker: {body}"
+                if req is not None:
+                    sms_body += f" [{req.tracking_code}]"
+                if send_sms(phone, sms_body[:320]):
+                    delivered = True
+        if delivered:
             notification.sent_at = utcnow()
             db.commit()
 

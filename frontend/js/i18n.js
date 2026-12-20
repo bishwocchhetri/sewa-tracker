@@ -4,6 +4,9 @@ import { isoToBs, formatBsParts, toNepaliDigits, fromNepaliDigits } from './bs.j
 const STRINGS = {};
 const listeners = new Set();
 const warned = new Set();
+// Awadhi is written in Devanagari like Nepali and falls back to it for missing strings.
+const LANGS = ['ne', 'en', 'awa'];
+const FALLBACKS = { ne: [], en: [], awa: ['ne'] };
 let lang = 'ne';
 let numerals = 'ne';
 
@@ -23,9 +26,10 @@ async function loadLanguage(code) {
 
 export async function initI18n() {
   const saved = localStorage.getItem(PREF_KEYS.lang);
-  lang = saved === 'en' || saved === 'ne' ? saved : 'ne';
+  lang = LANGS.includes(saved) ? saved : 'ne';
   numerals = localStorage.getItem(PREF_KEYS.numerals) === 'en' ? 'en' : 'ne';
-  await Promise.all([loadLanguage(lang), loadLanguage(lang === 'en' ? 'ne' : 'en')]);
+  const needed = [...new Set([lang, 'ne', 'en', ...(FALLBACKS[lang] || [])])];
+  await Promise.all(needed.map((code) => loadLanguage(code)));
   document.documentElement.lang = lang;
   applyStatic();
   return lang;
@@ -35,7 +39,7 @@ export function getLang() { return lang; }
 export function getNumerals() { return numerals; }
 
 export async function setLang(code) {
-  if (code !== 'en' && code !== 'ne') return;
+  if (!LANGS.includes(code)) return;
   await loadLanguage(code);
   lang = code;
   localStorage.setItem(PREF_KEYS.lang, code);
@@ -77,6 +81,9 @@ function emit() {
 
 export function t(key, vars = {}) {
   let value = lookup(STRINGS[lang], key);
+  for (const fallback of FALLBACKS[lang] || []) {
+    if (value === undefined) value = lookup(STRINGS[fallback], key);
+  }
   if (value === undefined) value = lookup(STRINGS.en, key);
   if (value === undefined) {
     if (!warned.has(key)) { warned.add(key); console.warn(`[i18n] missing key: ${key}`); }
@@ -102,7 +109,7 @@ export function num(value) {
 
 export function money(value) {
   const n = Number(value || 0);
-  return lang === 'ne' ? `रु. ${num(n)}` : `NPR ${num(n)}`;
+  return lang === 'ne' || lang === 'awa' ? `रु. ${num(n)}` : `NPR ${num(n)}`;
 }
 
 export function formatDigits(text) {
@@ -144,7 +151,7 @@ export function paymentStatusLabel(status) { return t(`payment_status.${status}`
 export function roleLabel(role) { return t(`role.${role}`); }
 export function localizedName(obj, base = 'name') {
   if (!obj) return '';
-  return lang === 'ne' ? (obj[`${base}_ne`] || obj[`${base}_en`] || '') : (obj[`${base}_en`] || obj[`${base}_ne`] || '');
+  return lang === 'en' ? (obj[`${base}_en`] || obj[`${base}_ne`] || '') : (obj[`${base}_ne`] || obj[`${base}_en`] || '');
 }
 
 export function slaInfo(request) {
@@ -172,7 +179,7 @@ export function errorMessage(error) {
 
 export function greetingName(user) {
   if (!user) return '';
-  return lang === 'ne' ? (user.full_name_ne || user.full_name_en) : (user.full_name_en || user.full_name_ne);
+  return lang === 'en' ? (user.full_name_en || user.full_name_ne) : (user.full_name_ne || user.full_name_en);
 }
 
 export function applyBranding(municipality) {

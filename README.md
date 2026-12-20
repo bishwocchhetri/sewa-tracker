@@ -6,7 +6,7 @@ upload documents, pay fees, track every step, and download verifiable certificat
 Ward staff, officers, municipality administrators and a super-admin manage the
 workflow, content and tenants from dedicated workspaces.
 
-The interface is **Nepali-first** with an English toggle, real Bikram Sambat (BS)
+The interface is **Nepali-first** with English and Awadhi (अवधी) options, real Bikram Sambat (BS)
 dates, Devanagari numerals, bundled Noto Sans Devanagari, light/dark themes and a
 strict no-framework frontend (vanilla JavaScript ES modules, PWA).
 

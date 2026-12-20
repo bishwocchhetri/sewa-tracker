@@ -12,7 +12,7 @@ const PRECACHE = [
   "/js/components/template-editor.js",
   "/js/pages/public.js", "/js/pages/auth.js", "/js/pages/citizen.js", "/js/pages/staff.js",
   "/js/pages/admin.js", "/js/pages/super.js",
-  "/i18n/ne.json", "/i18n/en.json",
+  "/i18n/ne.json", "/i18n/en.json", "/i18n/awa.json",
   "/assets/fonts/noto-sans-devanagari-variable.woff2", "/assets/fonts/inter-latin-variable.woff2",
   "/assets/chart.umd.min.js", "/assets/icons/favicon.svg", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png",
 ];

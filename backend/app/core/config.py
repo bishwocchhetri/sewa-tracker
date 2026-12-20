@@ -87,6 +87,7 @@ class Settings(BaseSettings):
 
     # Mobile verification: 6-digit OTP for account registration.
     phone_verification: bool = True
+    sms_notifications: bool = True
     otp_valid_minutes: int = 10
     sms_provider: Literal["console", "sparrow"] = "console"
     sparrow_sms_url: str = "https://api.sparrowsms.com/v2/sms/"

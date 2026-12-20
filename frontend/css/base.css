@@ -6,7 +6,7 @@ body {
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading);
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-html[lang="ne"] body { line-height: var(--leading-ne); }
+html[lang="ne"] body, html[lang="awa"] body { line-height: var(--leading-ne); }
 h1, h2, h3, h4, h5, p { margin: 0; }
 h1 { font-size: clamp(1.5rem, 2.6vw, var(--text-3xl)); line-height: 1.25; font-weight: 750; letter-spacing: -0.015em; }
 h2 { font-size: clamp(1.25rem, 2vw, var(--text-2xl)); line-height: 1.3; font-weight: 700; }
@@ -87,7 +87,7 @@ table { border-collapse: collapse; width: 100%; }
   .header-tools { gap: 0.1rem; }
   .header-tools .btn-icon { min-height: 34px; width: 34px; }
 }
-html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3 { letter-spacing: 0; }
+html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3, html[lang="awa"] h1, html[lang="awa"] h2, html[lang="awa"] h3 { letter-spacing: 0; }
 .nav-links { display: none; align-items: center; gap: 0.2rem; }
 .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 550; font-size: var(--text-sm); padding: 0.45rem 0.7rem; border-radius: var(--radius); }
 .nav-links a:hover { background: var(--surface-2); color: var(--text); }

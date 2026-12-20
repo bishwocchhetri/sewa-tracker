@@ -134,7 +134,7 @@ function toolsHtml() {
   const dark = getTheme() === 'dark';
   return `<button type="button" class="btn-icon" data-action="toggle-numerals" data-tip="${esc(t('a11y.numerals'))}" aria-label="${esc(t('a11y.numerals'))}" title="${esc(t('a11y.numerals'))}"><span class="fw-600 text-xs">${getNumerals() === 'ne' ? '०१' : '01'}</span></button>
     <button type="button" class="btn-icon" data-action="toggle-theme" data-tip="${esc(t('a11y.theme'))}" aria-label="${esc(t('a11y.theme'))}" title="${esc(t('a11y.theme'))}">${icon(dark ? 'sun' : 'moon')}</button>
-    <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-lang" data-tip="${esc(t('a11y.language'))}" aria-label="${esc(t('a11y.language'))}">${icon('globe')}<span>${getLang() === 'ne' ? 'EN' : 'नेपाली'}</span></button>`;
+    <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-lang" data-tip="${esc(t('a11y.language'))}" aria-label="${esc(t('a11y.language'))}">${icon('globe')}<span>${getLang() === 'ne' ? 'EN' : getLang() === 'en' ? 'अवधी' : 'नेपाली'}</span></button>`;
 }
 
 function bellHtml(user) {
@@ -466,7 +466,7 @@ function actionHandler(event) {
   if (!target) return;
   const action = target.dataset.action;
   if (action === 'toggle-theme') { event.preventDefault(); toggleThemeAction(); }
-  else if (action === 'toggle-lang') { event.preventDefault(); setLang(getLang() === 'ne' ? 'en' : 'ne').then(() => renderApp({ preserveScroll: true })); }
+  else if (action === 'toggle-lang') { event.preventDefault(); setLang(getLang() === 'ne' ? 'en' : getLang() === 'en' ? 'awa' : 'ne').then(() => renderApp({ preserveScroll: true })); }
   else if (action === 'toggle-numerals') { event.preventDefault(); setNumerals(getNumerals() === 'ne' ? 'en' : 'ne'); renderApp({ preserveScroll: true }); }
   else if (action === 'toggle-user-menu') {
     event.preventDefault();
