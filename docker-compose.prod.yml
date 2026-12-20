@@ -96,6 +96,8 @@ services:
     environment:
       RUN_MIGRATIONS: "0"
     command: ["arq", "app.workers.tasks.WorkerSettings"]
+    healthcheck:
+      disable: true
     depends_on:
       db:
         condition: service_healthy

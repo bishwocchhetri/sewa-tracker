@@ -97,6 +97,8 @@ services:
       <<: *backend-env
       RUN_MIGRATIONS: "0"
     command: ["arq", "app.workers.tasks.WorkerSettings"]
+    healthcheck:
+      disable: true
     volumes:
       - ./backend/app:/app/backend/app:ro
       - storage:/app/storage

@@ -421,6 +421,8 @@ Bugs found and fixed during browser verification:
 
 - **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** — server preparation, TLS, secrets,
   compose bring-up, seeding/bootstrap, upgrades, scaling notes, health checks.
+- **[docs/PUBLIC_HOSTING.md](docs/PUBLIC_HOSTING.md)** — publishing to a VPS or the
+  NITC government cloud at `https://sewa.shivrajmun.gov.np` (DNS, Let's Encrypt, backups, updates).
 - **[docs/RUNBOOK.md](docs/RUNBOOK.md)** — day-2 operations: backup/restore,
   certificate renewal, key rotation, incident procedures, monitoring, common
   failures, release rollback.
