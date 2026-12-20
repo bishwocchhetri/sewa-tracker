@@ -1,0 +1,72 @@
+# Render blueprint for Sewa Tracker (personal deployment).
+# Usage: Render dashboard -> New + -> Blueprint -> connect this repository.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Notes for this app on Render:
+#   * One Docker web service runs the API *and* serves the frontend (nginx is not needed).
+#   * Free instances sleep after inactivity - the first visit afterwards is slow.
+#   * The filesystem is ephemeral: uploaded documents and generated certificates are
+#     lost on every deploy/restart unless you attach a persistent disk (paid plan).
+#   * Plans and free-tier limits change; check render.com/pricing.
+#   * After the first successful deploy set RUN_SEED to 0 and remove ADMIN_PASSWORD.
+
+databases:
+  - name: sewa-db
+    databaseName: sewa
+    user: sewa
+    plan: free
+
+services:
+  - type: web
+    name: sewa-tracker
+    runtime: docker
+    dockerfilePath: ./docker/backend.Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      # Frontend runs on Vercel and proxies /api to this service. Update after the first deploy.
+      - key: PUBLIC_URL
+        value: https://sewa-tracker.onrender.com
+      - key: FRONTEND_URL
+        value: https://sewa-tracker.vercel.app
+      - key: ALLOWED_ORIGINS
+        value: https://sewa-tracker.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sewa-db
+          property: connectionString
+      # Render generates strong random values for these.
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: METRICS_TOKEN
+        generateValue: true
+      # Paste a Fernet key: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+      - key: FERNET_KEYS
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: REQUIRE_2FA_FOR_STAFF
+        value: "true"
+      - key: SEED_DEMO_USERS
+        value: "false"
+      # No SMS gateway configured: keep phone verification off until a Sparrow SMS token exists.
+      - key: PHONE_VERIFICATION
+        value: "false"
+      - key: SMS_PROVIDER
+        value: "console"
+      - key: RUN_MIGRATIONS
+        value: "1"
+      # First deploy only: creates the admin account. Set to 0 afterwards.
+      - key: RUN_SEED
+        value: "1"
+      - key: ADMIN_EMAIL
+        value: admin@shivrajmun.gov.np
+      - key: ADMIN_PASSWORD
+        sync: false

@@ -118,6 +118,16 @@ class Settings(BaseSettings):
     upload_limit: int = 30
     payment_limit: int = 20
 
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_database_url(cls, value: str) -> str:
+        """Accept standard postgres URLs from hosting providers (Render, Heroku...)."""
+        if value.startswith("postgres://"):
+            return "postgresql+psycopg://" + value[len("postgres://"):]
+        if value.startswith("postgresql://"):
+            return "postgresql+psycopg://" + value[len("postgresql://"):]
+        return value
+
     @field_validator("tracking_secret", mode="after")
     @classmethod
     def _default_tracking_secret(cls, value: str, info: object) -> str:

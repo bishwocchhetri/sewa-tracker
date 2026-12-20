@@ -110,3 +110,39 @@ municipality submits a request with a letter from the CDO/office; hosting in the
 NITC cloud is often required or preferred. If that process takes time, you can run
 on a VPS first with a temporary domain and move later - only DNS and the TLS
 certificate change.
+
+## Alternative: Render (personal / demo deployments)
+
+Render can host the whole app: `render.yaml` in the repository root defines a
+Docker web service (API + frontend) and a PostgreSQL database. Push the repo,
+then in Render: **New + → Blueprint → select the repository**. Fill the values
+Render asks for (`FERNET_KEYS`, `ADMIN_PASSWORD`), deploy, and afterwards set
+`RUN_SEED=0` and update the `*.onrender.com` URLs to your real address.
+
+- Free instances sleep when idle (slow first visit afterwards) and the filesystem
+  is ephemeral - uploads/certificates vanish on redeploy unless you attach a disk.
+- Vercel is **not** suitable for the backend (serverless, no persistent disk, no
+  worker/queue); it could only serve the static frontend, which would require
+  pointing the SPA at a separate API URL and configuring CORS.
+
+### Split deployment: frontend on Vercel + backend on Render (both free)
+
+`frontend/vercel.json` contains the wiring: Vercel proxies `/api/*` to the Render
+service, so the browser only ever talks to one origin and the `SameSite=Strict`
+refresh cookie keeps working (direct cross-site API calls would break it).
+
+1. **Backend on Render** first: deploy the blueprint as above and copy its URL
+   (e.g. `https://sewa-tracker.onrender.com`).
+2. Edit `frontend/vercel.json` and replace the `destination` host with your Render
+   URL if the name differs. Commit and push.
+3. **Frontend on Vercel**: `vercel login` (or the dashboard) -> *Add New Project* ->
+   import the repository -> set **Root Directory** to `frontend` -> Framework
+   preset *Other* -> Deploy.
+4. In Render, update `FRONTEND_URL` and `ALLOWED_ORIGINS` to the Vercel domain.
+5. Open the Vercel URL. The API proxy handles logins, uploads and downloads.
+
+Caveats: the free Render instance sleeps, so the first request after idle can take
+~1 minute; Vercel's proxy caps request bodies (large document uploads may need a
+lower `MAX_UPLOAD_BYTES`); Render's disk is ephemeral unless you attach one.
+
+
