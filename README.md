@@ -242,6 +242,9 @@ docker compose up --build
 # API + SPA: http://localhost:8000   (Postgres 16, Redis 7, ClamAV included)
 ```
 
+On Windows without `make`, use the helper: `.\scripts\docker.ps1 dev-up` (and
+`prod-up`, `logs`, `down`, `seed`, `status`, `psql`).
+
 The dev compose file runs migrations automatically and seeds demo data when
 `RUN_SEED=1` (default). ClamAV needs a minute or two to load its signature
 database on first start.
