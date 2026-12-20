@@ -114,7 +114,11 @@
 .fieldset legend { font-weight: 650; padding: 0 0.4rem; font-size: var(--text-sm); }
 
 /* Auth pages */
-.auth-wrap { min-height: calc(100vh - var(--header-h)); display: grid; place-items: center; padding: var(--space-8) var(--space-4); background: radial-gradient(1200px 500px at 10% -10%, var(--primary-50), transparent 60%), radial-gradient(900px 420px at 105% 110%, var(--accent-50), transparent 55%), var(--bg); }
+.auth-wrap { min-height: calc(100vh - var(--header-h)); display: grid; place-items: center; padding: var(--space-8) var(--space-4); background:
+  radial-gradient(1200px 500px at 10% -10%, var(--primary-50), transparent 60%),
+  radial-gradient(900px 420px at 105% 110%, var(--accent-50), transparent 55%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 240' preserveAspectRatio='none'%3E%3Cpath d='M0 240 L150 110 L230 160 L340 70 L470 175 L610 55 L750 165 L880 85 L1010 180 L1110 120 L1200 170 L1200 240 Z' fill='rgba(29,78,216,0.08)'/%3E%3C/svg%3E") bottom center / 100% auto no-repeat,
+  var(--bg); }
 .auth-card { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow); padding: clamp(1.25rem, 4vw, 2rem); position: relative; overflow: hidden; }
 .auth-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--primary)); }
 .auth-card-wide { max-width: 640px; }
