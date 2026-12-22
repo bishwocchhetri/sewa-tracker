@@ -229,9 +229,9 @@ Shivraj Municipality”, Chandrawata, Kapilvastu, 11 wards, 6 example services):
 | Role | Email | Lands on |
 | --- | --- | --- |
 | Citizen | `citizen@example.com` | `/dashboard` |
-| Ward clerk (Ward 1) | `clerk@shivrajmun.gov.np` | `/staff` |
-| Ward officer (Ward 1) | `officer@shivrajmun.gov.np` | `/staff` |
-| Municipality admin | `admin@shivrajmun.gov.np` | `/admin` |
+| Ward clerk (Ward 1) | `clerk@example.gov.np` | `/staff` |
+| Ward officer (Ward 1) | `officer@example.gov.np` | `/staff` |
+| Municipality admin | `admin@example.gov.np` | `/admin` |
 | Super admin | `superadmin@sewa.gov.np` | `/super` |
 
 ### 3.2 Development stack with Docker Compose
@@ -303,7 +303,7 @@ Settings load from `sewa-tracker/.env` then `sewa-tracker/backend/.env`
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_STARTTLS`, `EMAIL_FROM` | empty | Empty SMTP logs e-mails instead of sending |
 | `PHONE_VERIFICATION`, `OTP_VALID_MINUTES` | `true`, `10` | 6-digit SMS OTP at registration when a mobile number is given |
 | `SMS_PROVIDER`, `SPARROW_SMS_URL`, `SPARROW_SMS_TOKEN`, `SPARROW_SMS_IDENTITY` | `console`, Sparrow API URL, empty | `console` logs the SMS in dev; production requires a real provider (Sparrow SMS for Nepal) |
-| `SEED_DEMO_USERS`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | `true`, `admin@shivrajmun.gov.np`, empty | Production must set `SEED_DEMO_USERS=false`; the seed then creates only the initial admin accounts with the given passwords |
+| `SEED_DEMO_USERS`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | `true`, `admin@example.gov.np`, empty | Production must set `SEED_DEMO_USERS=false`; the seed then creates only the initial admin accounts with the given passwords |
 | `CLAMAV_HOST`, `CLAMAV_PORT` | empty, 3310 | Empty = EICAR-signature fallback scanner for dev/tests |
 | `PAYMENT_GATEWAY` | `fake` | `fake`, `esewa`, `khalti`; available gateways returned by `/public/payment-methods` |
 | `ESEWA_*`, `KHALTI_*`, `FAKE_GATEWAY_SECRET` | sandbox defaults | Replace with production credentials; `FAKE_GATEWAY_SECRET` signs fake callbacks |
@@ -422,7 +422,7 @@ Bugs found and fixed during browser verification:
 - **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** — server preparation, TLS, secrets,
   compose bring-up, seeding/bootstrap, upgrades, scaling notes, health checks.
 - **[docs/PUBLIC_HOSTING.md](docs/PUBLIC_HOSTING.md)** — publishing to a VPS or the
-  NITC government cloud at `https://sewa.shivrajmun.gov.np` (DNS, Let's Encrypt, backups, updates).
+  NITC government cloud (DNS, Let's Encrypt, backups, updates).
 - **[docs/RUNBOOK.md](docs/RUNBOOK.md)** — day-2 operations: backup/restore,
   certificate renewal, key rotation, incident procedures, monitoring, common
   failures, release rollback.
